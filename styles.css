@@ -156,14 +156,21 @@ body::after{--line:color-mix(in srgb,var(--lime),var(--ink) 25%);-webkit-mask-im
 .row16 button[aria-pressed=true]{background:var(--ink)}
 .row16 button.now{outline:3px solid var(--lime);transform:scale(1.12)}
 .tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.5rem}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem;margin-top:2rem}
-.lp{aspect-ratio:1;border:0;border-radius:.6rem;padding:.8rem;display:flex;align-items:flex-end;text-align:left;color:#15161a;font-weight:800;line-height:1.1;overflow:hidden;transition:rotate .2s,translate .2s}
-.lp span{background:#fffd;padding:.3rem .4rem;border-radius:.3rem;overflow-wrap:anywhere}
-.lp:hover{rotate:-3deg;translate:0 -6px}
-#add{display:flex;gap:.6rem;max-width:32rem}
 #quiet[open]{width:100vw;height:100dvh;max-width:none;max-height:none;background:#101114;color:#fff;display:grid;place-content:center;justify-items:center;gap:2rem}
 #quiet p{color:#fff;font-size:1.5rem;margin:0}
 .orb{width:min(60vw,18rem);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--lime),#ccf95c11 70%);scale:.5}
 /* Dark mode: black text on every button, with a light fill behind the outline and link styles */
 [data-bs-theme=dark] .btn{color:#000!important}
 [data-bs-theme=dark] :is(.btn-outline-dark,.btn-outline-light,.btn-link){background:#d9dcd2!important;border-color:#d9dcd2!important;text-decoration:none}
+
+html.cur,html.cur *{cursor:none!important}
+#cur,#cur-rec{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0}
+html.cur #cur,html.cur #cur-rec{opacity:1}
+#cur{margin:-2px 0 0 -2px;line-height:0;filter:drop-shadow(0 0 1px #fff)}
+#cur path{fill:var(--lime);stroke:#15161a;stroke-width:2;stroke-linejoin:round}
+#cur svg{transition:scale .15s;transform-origin:2px 2px}#cur.over svg{scale:1.25}
+#cur-rec{width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;box-shadow:0 0 0 1px #fff9;background:conic-gradient(#fff7,#0000 20% 50%,#fff7,#0000 70%),radial-gradient(circle,#15161a 0 8%,var(--lime) 10% 32%,#15161a 35%);transition:scale .2s}
+#cur-rec.over{scale:1.45}
+body.sounding #cur-rec,body.jamming #cur-rec{animation:beatcur .4s infinite alternate}
+@keyframes beatcur{to{scale:1.4}}
+@media(prefers-reduced-motion:reduce){#cur-rec{animation:none!important}}

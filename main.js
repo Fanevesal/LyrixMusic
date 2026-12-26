@@ -441,7 +441,7 @@ addEventListener('keydown', e => {
   if (k === 'a') shift();
   if (/^[1-9]$/.test(k)) sections[k - 1]?.scrollIntoView();
 });
-[['L', 'Lights'], ['A', 'Accent colour'], ['P', 'Play the page'], ['1–8', 'Jump to a section'], ['Z–M', 'Play notes']].forEach(([k, t]) => $('keys').querySelector('form').insertAdjacentHTML('beforebegin', `<p><kbd>${k}</kbd> ${t}</p>`));
+[['L', 'Lights'], ['A', 'Accent colour'], ['P', 'Play the page'], ['1–7', 'Jump to a section'], ['Z–M', 'Play notes']].forEach(([k, t]) => $('keys').querySelector('form').insertAdjacentHTML('beforebegin', `<p><kbd>${k}</kbd> ${t}</p>`));
 // [35] The command menu understands shorthand like dwnld and knows the new tricks
 window.lyrixCommands?.push(['Toggle dark mode', lights], ['Change accent colour', shift], ['Play the page', tour]);
 // Bonus: A hello for anyone who opens the developer console
@@ -496,23 +496,6 @@ Object.keys(presets).forEach(n => { const b = document.createElement('button'); 
 $('wipe').onclick = () => { grid = names.map(() => '0'.repeat(16)); draw(); };
 draw();
 
-// Record shelf: stays in this browser, and each title gets its own cover colours
-let shelf = load('lyrix-shelf', []);
-const show = () => {
-  $('shelf').replaceChildren(...shelf.map((title, i) => {
-    const h = [...title].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 360, 7);
-    const b = document.createElement('button'), s = document.createElement('span');
-    b.className = 'lp'; b.style.background = `repeating-radial-gradient(circle at ${h % 100}% 30%,hsl(${h} 80% 70%) 0 12px,hsl(${(h + 60) % 360} 75% 60%) 13px 26px)`;
-    s.textContent = title; b.append(s); b.title = 'Remove from shelf';
-    b.onclick = () => { shelf.splice(i, 1); save('lyrix-shelf', shelf); show(); };
-    return b;
-  }));
-  $('empty').hidden = shelf.length > 0;
-};
-$('add').onsubmit = e => { e.preventDefault(); const v = $('song').value.trim(); if (!v) return; shelf = [v, ...shelf].slice(0, 12); save('lyrix-shelf', shelf); $('song').value = ''; show(); };
-$('song').onkeydown = e => e.stopPropagation();
-show();
-
 // One quiet minute: breathe in for 4 seconds, out for 6, with a soft chord that follows
 const quiet = $('quiet'), orb = q('.orb'), cue = $('cue');
 let calm, loop, hum;
@@ -531,5 +514,35 @@ $('breathe').onclick = () => {
 };
 quiet.onclose = () => { clearInterval(loop); clearTimeout(calm); orb.getAnimations().forEach(a => a.cancel()); hum?.close(); };
 document.addEventListener('visibilitychange', () => document.hidden && stop());
-window.lyrixCommands?.push(['Make a beat', () => $('studio').scrollIntoView()], ['Open your record shelf', () => $('mine').scrollIntoView()], ['One quiet minute', () => $('breathe').click()]);
+window.lyrixCommands?.push(['Make a beat', () => $('studio').scrollIntoView()], ['One quiet minute', () => $('breathe').click()]);
+})();
+
+// Custom cursor: a play-shaped pointer with a tiny record trailing behind it (mouse only)
+if (matchMedia('(pointer: fine)').matches) (() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  const tip = document.createElement('div'), rec = document.createElement('div');
+  tip.id = 'cur'; rec.id = 'cur-rec';
+  tip.innerHTML = '<svg viewBox="0 0 22 22" width="24" height="24"><path d="M2 2 20 9 9 20Z"/></svg>';
+  document.body.append(rec, tip);
+  let x = 0, y = 0, rx = 0, ry = 0, angle = 0, over = false, down = false;
+  const hide = () => root.classList.remove('cur');
+  addEventListener('pointermove', e => {
+    // Popups and text fields keep the normal cursor
+    if (e.pointerType !== 'mouse' || e.target.closest?.('dialog, textarea, input:not([type=range])')) return hide();
+    x = e.clientX; y = e.clientY;
+    if (!root.classList.contains('cur')) { rx = x; ry = y; root.classList.add('cur'); }
+    over = !!e.target.closest?.('a, button, label, input, [role=button], .disc, .wave');
+    tip.style.translate = `${x}px ${y}px`; tip.classList.toggle('over', over); rec.classList.toggle('over', over);
+  }, { passive: true });
+  addEventListener('pointerdown', () => down = true);
+  addEventListener('pointerup', () => down = false);
+  root.addEventListener('mouseleave', hide);
+  (function frame() {
+    const k = calm ? 1 : .18, dx = (x + 22 - rx) * k, dy = (y + 24 - ry) * k;
+    rx += dx; ry += dy;
+    // Spins faster as you move or hover, and runs backwards while you press
+    if (!calm) angle += down ? -14 : (over ? 8 : 2) + Math.hypot(dx, dy);
+    rec.style.translate = `${rx}px ${ry}px`; rec.style.rotate = angle + 'deg';
+    requestAnimationFrame(frame);
+  })();
 })();

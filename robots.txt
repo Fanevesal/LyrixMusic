@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lyrix.envro.world/sitemap.xml

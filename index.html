@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYRIX: Music App for Windows to Stream and Download</title>
+<meta name="description" content="LYRIX is a music app for Windows PCs. Discover new music, stream it and download favourites into your own library, in a calm, uncluttered design.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LYRIX"><meta property="og:title" content="LYRIX: Music App for Windows to Stream and Download"><meta property="og:description" content="LYRIX is a music app for Windows PCs. Discover new music, stream it and download favourites into your own library, in a calm, uncluttered design."><meta name="twitter:card" content="summary">
+<!--domain--><link rel="canonical" href="https://lyrix.envro.world/"><meta property="og:url" content="https://lyrix.envro.world/"><meta property="og:image" content="https://lyrix.envro.world/assets/icon.png"><!--/domain-->
+<link rel="preload" href="vendor/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","url":"https://lyrix.envro.world/","name":"LYRIX"},{"@type":"SoftwareApplication","url":"https://lyrix.envro.world/","name":"LYRIX","operatingSystem":"Windows","applicationCategory":"MultimediaApplication","description":"LYRIX is a music app for Windows PCs. Discover new music, stream it and download favourites into your own library, in a calm, uncluttered design."}]}</script>
+<meta name="theme-color" content="#ccf95c"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.ico">
+<link rel="stylesheet" href="vendor/bootstrap.min.css"><link rel="stylesheet" href="vendor/bootstrap-icons.min.css"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="wow.css">
+<link rel="stylesheet" href="more.css">
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>LYRIX</b></div>
+<a class="skip" href="#home">Skip to content</a>
+<header class="container top">
+<a class="brand" href="#home"><img src="assets/icon.png" width="34" height="34" alt="">LYRIX</a>
+<nav class="d-none d-md-flex"><a href="#features">Features</a><a href="#how">How it plays</a><a href="#why">Why LYRIX</a><a href="#studio">Make a beat</a></nav>
+<button id="find" aria-label="Search and commands"><i class="bi bi-search"></i> <kbd>Ctrl K</kbd></button>
+<a class="btn btn-ink js-download" href="downloads/Lyrix_Setup.exe" download="Lyrix_Setup.exe">Download</a>
+</header>
+
+<main>
+<section id="home" class="container" data-title="Your private universe">
+<div class="row align-items-end g-4">
+<h1 class="col-lg-8">Your own private music universe.</h1>
+<div class="col-lg-4"><p><b id="hello"></b> LYRIX is a music app for Windows. Discover it, stream it, keep it. No clutter and no noise, just you and the music, looking unreasonably good.</p>
+<a class="btn btn-lime btn-lg js-download" href="downloads/Lyrix_Setup.exe" download="Lyrix_Setup.exe"><i class="bi bi-windows me-2"></i>Download for Windows</a></div>
+</div>
+<figure class="shot"><img id="dash" tabindex="0" role="button" src="assets/dashboard.png" alt="The LYRIX music app dashboard on Windows" width="1600" height="900" fetchpriority="high" onerror="this.parentNode.classList.add('empty')"><figcaption><span>Dashboard preview coming soon</span></figcaption></figure>
+</section>
+
+<section id="features" class="container" data-title="Liner notes">
+<h2>The liner notes</h2>
+<ol class="list">
+<li><h3>A library that’s truly yours</h3><p>Modern streaming meets a personal collection.</p></li>
+<li><h3>Discovery without the noise</h3><p>Your next obsession, minus the digging.</p></li>
+<li><h3>Seamless streaming</h3><p>Press play and let the music take over.</p></li>
+<li><h3>Downloads you keep close</h3><p>Hold on to the tracks you love.</p></li>
+<li><h3>Privacy at heart</h3><p>A space that feels like it belongs to you.</p></li>
+<li><h3>Quietly gorgeous</h3><p>Deliberate, minimal design where everything has its place.</p></li>
+</ol>
+</section>
+
+<section id="how" class="container" data-title="Three movements">
+<h2>One song, three movements</h2>
+<div id="wave" class="wave" aria-hidden="true"></div>
+<div class="moves">
+<button class="on" aria-pressed="true"><b>Discover</b><span>Wander a calm space where good music actually gets heard.</span></button>
+<button aria-pressed="false"><b>Stream</b><span>Hit play and disappear while the interface steps aside.</span></button>
+<button aria-pressed="false"><b>Collect</b><span>Download favourites and build a library with your taste all over it.</span></button>
+</div>
+</section>
+
+<section id="studio" class="container" data-title="Your turn">
+<h2>Make something.</h2><p>Tap squares to write a beat. It’s saved in this browser.</p>
+<div id="seq" class="seq"></div>
+<div class="tools"><button id="beat" class="btn btn-ink">Play beat</button><span id="presets" class="tools m-0"></span><button id="wipe" class="btn btn-link text-reset">Clear</button><label>Tempo <input id="bpm" type="range" min="60" max="160" value="100"></label></div>
+</section>
+
+<section id="why" data-title="The manifesto"><div class="container">
+<p class="big">Music meets freedom.<br>Privacy meets design.<br>Simplicity meets obsession.</p>
+<p class="note">LYRIX doesn’t scream for attention. Every interaction is intentional, then it gets out of your way.</p>
+</div></section>
+
+<section id="mine" class="container" data-title="Your shelf">
+<h2>What’s stuck in your head?</h2><p>Shelve a song. Your list stays in this browser. Click a sleeve to remove it.</p>
+<form id="add"><input id="song" class="form-control" maxlength="60" placeholder="Song and artist" aria-label="Song and artist"><button class="btn btn-ink">Shelve it</button></form>
+<div id="shelf" class="shelf"></div><p id="empty" class="mt-3">Your shelf is empty. Add the first one.</p>
+</section>
+
+<section id="pause" class="container text-center" data-title="One quiet minute">
+<h2>Need a moment?</h2><p>Sixty seconds of slow breathing with a soft chord.</p><button id="breathe" class="btn btn-lime btn-lg">Start the minute</button>
+</section>
+<dialog id="quiet" aria-label="One quiet minute"><div class="orb"></div><p id="cue" role="status"></p><form method="dialog"><button class="btn btn-outline-light">Close</button></form></dialog>
+
+<section id="download" class="container" data-title="Own the experience">
+<div class="row align-items-center g-5">
+<div class="col-md-6"><div class="sleeve" tabindex="0" aria-label="A vinyl record in its sleeve"><div class="disc"></div><div class="cover">Not just listening.<br>Owning.</div></div></div>
+<div class="col-md-6"><h2>Take it home.</h2><p>Your new favourite place for music is one download away.</p>
+<a class="btn btn-ink btn-lg js-download" href="downloads/Lyrix_Setup.exe" download="Lyrix_Setup.exe"><i class="bi bi-download me-2"></i>Get Lyrix_Setup.exe</a>
+<button id="copy" class="btn btn-outline-dark btn-lg">Copy link</button>
+<p id="status" class="small mt-3" role="status">For Windows PCs</p>
+<p id="notwin" class="small" hidden>You’re not on Windows right now. Copy the link and open it on your PC.</p>
+<ol class="after"><li>Open Lyrix_Setup.exe</li><li>Follow the installer</li><li>Press play</li></ol></div>
+</div>
+</section>
+</main>
+<footer class="container"><span>© 2026 LYRIX. Music meets freedom.</span><button id="help">Keyboard shortcuts <kbd>?</kbd></button><a href="#home">Play it again ↑</a></footer>
+<div id="toast" role="status"></div>
+<dialog id="zoom"><img src="assets/dashboard.png" alt="The LYRIX dashboard, enlarged" loading="lazy"></dialog>
+<dialog id="keys"><h3>Keyboard shortcuts</h3><p><kbd>J</kbd> Next section</p><p><kbd>K</kbd> Previous section</p><p><kbd>Ctrl K</kbd> Search and commands</p><p><kbd>Esc</kbd> Close this</p><form method="dialog"><button class="btn btn-ink">Close</button></form></dialog>
+
+<div class="player" role="group" aria-label="Page navigation">
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<b id="now" aria-live="polite">Your private universe</b>
+<button id="sound" aria-pressed="false" aria-label="Play ambient sound"><i class="bi bi-volume-mute-fill"></i></button>
+<button id="prev" aria-label="Previous section"><i class="bi bi-skip-start-fill"></i></button>
+<button id="next" aria-label="Next section"><i class="bi bi-skip-end-fill"></i></button>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Scroll position">
+</div>
+<dialog id="cmd" aria-label="Commands"><input placeholder="Where to? Try “download”" aria-label="Search commands"><ul></ul></dialog>
+<script src="main.js"></script><script src="fx.js"></script><script src="wow.js"></script><script src="more.js"></script>
+</body></html>

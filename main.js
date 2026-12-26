@@ -40,7 +40,7 @@ pick(0);
 
 // On a web server, warn visitors instead of sending them to a 404 if the installer is missing
 if (location.protocol.startsWith('http')) {
-  fetch('downloads/Lyrix_Setup.exe', { method: 'HEAD' }).then(res => {
+  fetch('downloads/Lyrix_Setup.zip', { method: 'HEAD' }).then(res => {
     if (res.ok) return;
     document.querySelectorAll('.js-download').forEach(btn => btn.addEventListener('click', e => {
       e.preventDefault();
